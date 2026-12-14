@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NAP consistency checker (free, runs in your browser) | ARC Affiliates</title>
+<meta name="description" content="Enter the name, address and phone your business considers correct, then paste what each listing shows: Google, Apple Maps, Bing, Yelp, Facebook, the B">
+<link rel="canonical" href="https://arc-affiliates.github.io/nap-consistency-checker/">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self'; img-src 'self' data: blob:; base-uri 'none'; form-action 'none'">
+<style>:root{--navy:#0B1F3F;--navy-dk:#071430;--navy-ink:#040C1E;--navy-md:#15315F;--navy-lt:#E8EEF8;--navy-soft:#1E3A6B;--gold:#C9A227;--gold-lt:#EFD58A;--gold-dk:#7A5E14;--gold-wash:#FBF6E7;--gold-line:rgba(201,162,39,.45);--red:#B4202C;--blue:#40C4FE;--blue-lt:#8ADCFF;--blue-dk:#0B73A8;--blue-ink:#075A85;--blue-wash:#EAF7FE;--blue-line:rgba(64,196,254,.45);--g-blue:linear-gradient(100deg,#8ADCFF 0%,#40C4FE 55%,#0FA9E8 100%);--paper:#FBF9F4;--cream:#F4F0E6;--white:#FFFFFF;--ink:#121B2C;--muted:#4D5A72;--faint:#5F6B82;--line:#DFE3EB;--line-dk:rgba(255,255,255,.14);--on-dark:#F4F1EA;--on-dark-muted:#B8C2D6;--serif:"Space Grotesk","Space Grotesk Fallback",system-ui,Arial,sans-serif;--display:var(--serif);--sans:"Inter","Inter Fallback",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;--wrap:1180px;--wrap-narrow:820px;--hdr:78px;--r:18px;--r-sm:12px;--shadow:0 30px 70px -30px rgba(4,12,30,.45);--shadow-sm:0 10px 30px -18px rgba(4,12,30,.35);--shadow-gold:0 18px 50px -24px rgba(201,162,39,.55);--ease:cubic-bezier(.2,.7,.2,1);--g-hero:radial-gradient(1200px 600px at 85% -10%,rgba(64,196,254,.22),transparent 60%),radial-gradient(900px 500px at -10% 110%,rgba(30,58,107,.9),transparent 60%),linear-gradient(170deg,#0D2448 0%,#0B1F3F 45%,#071430 100%);--g-band:radial-gradient(900px 400px at 100% 0%,rgba(64,196,254,.2),transparent 55%),radial-gradient(700px 400px at 0% 100%,rgba(11,115,168,.35),transparent 60%),linear-gradient(135deg,#0B1F3F,#071430);--g-gold:linear-gradient(135deg,#E6C45A 0%,#C9A227 55%,#A8841C 100%);--g-paper:linear-gradient(180deg,var(--white) 0%,var(--paper) 100%)}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:var(--paper);line-height:1.6;font-size:17px}
+a{color:var(--blue-ink)}code{font-family:ui-monospace,Consolas,monospace;font-size:.92em;background:var(--navy-lt);padding:1px 5px;border-radius:5px}
+.wrap{max-width:900px;margin:0 auto;padding:0 22px}
+header.top{background:var(--navy);color:#fff;padding:44px 0 36px}header.top h1{font-size:clamp(30px,5vw,44px);line-height:1.1;margin:6px 0 14px}
+.eyebrow{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-lt)}header.top p{color:var(--on-dark-muted);max-width:700px}
+.links{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}.links a{color:#fff;border:1px solid rgba(255,255,255,.3);padding:8px 14px;border-radius:10px;text-decoration:none;font-weight:600}
+main{padding:34px 0 10px}section{margin:0 0 34px}h2{font-size:26px;line-height:1.2;margin:0 0 12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;font:inherit;font-weight:600;border-radius:10px;padding:10px 18px;border:1px solid var(--navy);background:#fff;color:var(--navy);cursor:pointer}
+.btn-gold{background:var(--navy);color:#fff;border-color:var(--navy)}.btn-gold:hover{background:var(--navy-md)}.btn-ghost:hover{background:var(--navy-lt)}.btn-sm{padding:6px 12px;font-size:15px}
+textarea,input,select{font:inherit;width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}textarea{font-family:ui-monospace,Consolas,monospace;font-size:14px}
+label{font-weight:600;font-size:15px;display:block;margin:12px 0 6px}.opt{font-weight:400;color:var(--muted)}
+.table-wrap{overflow-x:auto}table{border-collapse:collapse;width:100%}th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top;font-size:15px}
+ul.checks li{margin:6px 0}footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--muted);font-size:15px}
+
+table.cmp{width:100%;border-collapse:collapse;font-size:16px;min-width:620px}
+table.cmp th,table.cmp td{text-align:left;padding:14px 18px;border-bottom:1px solid var(--line);vertical-align:top}
+table.cmp th{font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-dk);font-weight:700;background:var(--cream)}
+table.cmp tr:last-child td{border-bottom:0}
+table.cmp td:first-child{font-weight:600;color:var(--navy);width:28%}
+table.cmp td.arc{background:var(--gold-wash);font-weight:600;color:var(--navy)}
+table.cmp td.them{color:var(--muted)}
+table.cmp tr.group td{background:var(--navy);color:#fff;font-size:13px;letter-spacing:.16em;text-transform:uppercase;font-weight:700}
+table.cmp tbody tr:hover td,.table-wrap tbody tr:hover td{background:var(--blue-wash)}
+.tool-box{background:#fff;border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow-sm);padding:26px 26px 22px}
+.tool-l{display:block;font-weight:700;color:var(--navy);margin:0 0 8px}
+.tool-l .opt{font-weight:400;color:var(--muted);font-size:14px}
+.tool-box textarea,.tool-box input[type=text],.tool-box input[type=url],.tool-box select{width:100%;font:inherit;font-size:15px;border:1.5px solid var(--line);border-radius:10px;padding:11px 13px;background:#fbfcfe;color:var(--ink)}
+.tool-box textarea{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13.5px;line-height:1.5;margin-bottom:16px;resize:vertical}
+.tool-box textarea:focus,.tool-box input:focus,.tool-box select:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 4px rgba(201,162,39,.18)}
+.tool-btns{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 6px}
+.tool-out:empty{display:none}
+.tool-out{margin-top:20px;border-top:1px solid var(--line);padding-top:20px}
+.tool-nojs{background:var(--gold-wash);border:1px solid var(--gold-line);border-radius:10px;padding:12px 14px}
+.tool-cards .card{padding:28px}
+.tool-ct{font-size:24px;margin:6px 0 10px}
+.sv-sum{font-size:16px}
+.sv-msg,.sv-issues li,.sv-ok{font-size:15px}
+.sv-issues{list-style:none;padding:0;margin:10px 0;display:grid;gap:6px}
+.sv-issues li,.sv-msg{padding:8px 12px;border-radius:8px;border-left:4px solid}
+.sv-issues li.error,.sv-msg.error{background:#fdecec;border-color:#b42318;color:#5c1410}
+.sv-issues li.warning{background:#fff6e0;border-color:#a36a00;color:#4d3300}
+.sv-issues li.note{background:#eef3fb;border-color:#5b6b85;color:#1f2a3d}
+.sv-issues b,.sv-msg b,.sv-ok b{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;font-size:12px;margin-right:4px;border:1.5px solid currentColor}
+.sv-ok{color:#0b5d3b}
+.sv-card{border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-top:14px}
+.sv-card h3{font-size:18px;margin-bottom:6px}
+.sv-name{font-weight:500;color:var(--muted)}
+.sv-card details{margin:10px 0}
+.sv-card summary{cursor:pointer;font-weight:600;color:var(--navy)}
+.sv-tree{list-style:none;margin:4px 0 4px 14px;padding-left:10px;border-left:1px solid var(--line);font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;word-break:break-word}
+.sv-k{color:var(--navy);font-weight:600}
+.sv-v{color:#5b3b00}
+.nap-block{border:1px solid var(--line);border-radius:12px;padding:14px 16px 16px;margin:0 0 14px}
+.nap-block legend{font-weight:700;color:var(--navy);padding:0 6px}
+.nap-ref{background:var(--gold-wash);border-color:var(--gold-line)}
+.nap-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px 12px}
+.nap-grid label{display:block;font-size:13px;font-weight:600;color:var(--muted);margin-bottom:4px}
+.nap-top{display:flex;justify-content:space-between;align-items:end;gap:12px;margin-bottom:10px}
+.nap-top label{font-size:13px;font-weight:600;color:var(--muted);flex:1;max-width:320px}
+.nap-remove{background:none;border:0;color:var(--navy);text-decoration:underline;cursor:pointer;font:inherit;font-size:14px}
+.nap-pastebox{margin:0 0 12px}
+.nap-pastebox summary{cursor:pointer;font-size:14px;color:var(--navy);font-weight:600;margin-bottom:8px}
+.nap-score{display:flex;align-items:baseline;gap:12px;margin-bottom:16px}
+.nap-score b{font:700 44px/1 var(--display,var(--sans))}
+.nap-b-consistent b{color:#0b5d3b}
+.nap-b-format b{color:#7a5300}
+.nap-b-mismatch b{color:#b42318}
+.nap-table{min-width:640px;font-size:14px}
+.nap-table th[scope=row]{color:var(--navy);font-weight:700;white-space:nowrap}
+.nap-table td{min-width:120px}
+.nap-raw{display:block;color:var(--ink)}
+.nap-st{display:block;font-size:12.5px;font-weight:700;margin-top:4px}
+.nap-match .nap-st{color:#0b5d3b}
+.nap-format{background:#fff6e0}
+.nap-format .nap-st{color:#7a5300}
+.nap-mismatch{background:#fdecec}
+.nap-mismatch .nap-st{color:#b42318}
+.nap-missing .nap-st{color:var(--muted)}
+.nap-list{display:grid;gap:8px;margin:10px 0 0;padding-left:20px}
+.nap-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.nap-msg{font-size:15px}
+@media (max-width:860px){.nap-grid{grid-template-columns:1fr 1fr}}
+@media (max-width:640px){.tool-box{padding:18px 16px}.tool-btns .btn{flex:1 1 auto}}</style>
+<script src="nap-checker.js" defer></script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+<div class="eyebrow">Free tool · runs entirely in your browser</div>
+<h1>NAP consistency checker</h1>
+<p>Enter the name, address and phone your business considers correct, then paste what each listing shows: Google, Apple Maps, Bing, Yelp, Facebook, the BBB, your own website. The checker normalises abbreviations, case and punctuation, and shows which differences are only formatting and which are real mismatches.</p>
+<div class="links"><a href="https://github.com/ARC-Affiliates/nap-consistency-checker">View on GitHub</a><a href="https://arcaffiliates.com/">Built by ARC Affiliates</a></div>
+</div></header>
+<main><div class="wrap">
+<section id="tool"><div class="tool-box" id="nap">
+      <noscript><p class="tool-nojs"><strong>This tool needs JavaScript.</strong> It runs entirely in your browser and sends nothing anywhere; turn JavaScript on to use it.</p></noscript>
+      <fieldset class="nap-block nap-ref">
+        <legend>Your reference: what is correct</legend>
+        <div class="nap-grid">
+          <div><label for="ref-name">Business name</label><input id="ref-name" type="text" autocomplete="off" placeholder="Example Plumbing Co."></div>
+          <div><label for="ref-addr1">Address line 1</label><input id="ref-addr1" type="text" autocomplete="off" placeholder="100 Main Street"></div>
+          <div><label for="ref-addr2">Address line 2 (suite)</label><input id="ref-addr2" type="text" autocomplete="off" placeholder="Suite 4"></div>
+          <div><label for="ref-city">City</label><input id="ref-city" type="text" autocomplete="off" placeholder="Leesburg"></div>
+          <div><label for="ref-state">State</label><input id="ref-state" type="text" autocomplete="off" placeholder="FL"></div>
+          <div><label for="ref-zip">ZIP</label><input id="ref-zip" type="text" autocomplete="off" placeholder="34748"></div>
+          <div><label for="ref-phone">Phone</label><input id="ref-phone" type="text" autocomplete="off" placeholder="(352) 555-0199"></div>
+          <div><label for="ref-web">Website</label><input id="ref-web" type="text" autocomplete="off" placeholder="https://yourbusiness.com"></div>
+        </div>
+      </fieldset>
+      <div id="nap-listings"></div>
+      <template id="nap-tpl">
+        <fieldset class="nap-block">
+          <legend><span class="nap-no">Listing</span></legend>
+          <div class="nap-top"><label>Source <select></select></label><button type="button" class="nap-remove">Remove</button></div>
+          <details class="nap-pastebox"><summary>Paste the listing as shown, and fill the fields from it</summary>
+            <textarea class="nap-free" rows="4" aria-label="Listing text as shown on the platform"></textarea>
+            <button type="button" class="btn btn-ghost btn-sm nap-parse">Fill the fields</button></details>
+          <div class="nap-grid">
+            <div><label data-for="name">Business name</label><input type="text" data-f="name" autocomplete="off"></div>
+            <div><label data-for="addr1">Address line 1</label><input type="text" data-f="addr1" autocomplete="off"></div>
+            <div><label data-for="addr2">Address line 2 (suite)</label><input type="text" data-f="addr2" autocomplete="off"></div>
+            <div><label data-for="city">City</label><input type="text" data-f="city" autocomplete="off"></div>
+            <div><label data-for="state">State</label><input type="text" data-f="state" autocomplete="off"></div>
+            <div><label data-for="zip">ZIP</label><input type="text" data-f="zip" autocomplete="off"></div>
+            <div><label data-for="phone">Phone</label><input type="text" data-f="phone" autocomplete="off"></div>
+            <div><label data-for="web">Website</label><input type="text" data-f="web" autocomplete="off"></div>
+          </div>
+        </fieldset>
+      </template>
+      <div class="tool-btns"><button type="button" class="btn btn-gold" id="nap-run">Compare</button><button type="button" class="btn btn-ghost" id="nap-add">Add listing</button><button type="button" class="btn btn-ghost" id="nap-example">Load example</button><button type="button" class="btn btn-ghost" id="nap-clear">Clear</button></div>
+      <div id="nap-out" class="tool-out" aria-live="polite"></div>
+    </div></section>
+<section><h2>What it checks</h2><ul class="checks"><li>Normalises names (legal suffixes such as LLC and Inc, &amp; and and), addresses (USPS abbreviations both ways: Street and St, Suite, Ste and #), ZIP+4, phone digits and website hosts.</li><li>Each field gets one of three results: match, format only (the same after normalising) or mismatch (different content). A suite on one listing and not another counts as a mismatch.</li><li>The score weights name and phone double: 95 to 100 is consistent, 80 to 94 means fix the format-only items, under 80 means real mismatches to correct.</li><li>City aliases are not guessed: two neighbouring towns are reported as different, because to a listing they are.</li></ul>
+<h2>What it does not do</h2><ul class="checks"><li>It does not look up listings: you paste them. This way it is instant and private.</li><li>It does not judge which value is right. Your reference is the claim it compares against.</li><li>It does not store anything. The CSV download is built in your browser.</li></ul></section>
+<section><h2>Common questions</h2><details><summary>Does it send my business details anywhere?</summary><p>No. Everything runs in your browser; the page loads only its own abbreviation list.</p></details><details><summary>Is 'Street' vs 'St' a problem?</summary><p>Usually not. The checker marks it format only. A different street number, a missing suite or a different phone number is a real mismatch.</p></details><details><summary>Which listings should I compare?</summary><p>Your Google Business Profile, Apple Maps, Bing Places, Yelp, Facebook, the BBB and your own website's footer and contact page are a good start.</p></details></section>
+<section><h2>Why this exists</h2><p>ARC Affiliates builds websites for local businesses and checks every client's name, address and phone across their listings before launch. The same address written five ways is usually harmless; a second phone number or a missing suite is not. This is the comparison we run, packaged as a page anyone can use.</p></section>
+</div></main>
+<footer><div class="wrap">NAP consistency checker is maintained by <a href="https://arcaffiliates.com/">ARC Affiliates</a>, a web development and local SEO company in Middleton, FL that builds <a href="https://arcaffiliates.com/web-design/">websites for local businesses</a>. Source and issues on <a href="https://github.com/ARC-Affiliates/nap-consistency-checker">GitHub</a>. MIT License.</div></footer>
+</body>
+</html>

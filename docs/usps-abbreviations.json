@@ -1,0 +1,17 @@
+{
+  "_about": "USPS-style abbreviations for /tools/nap-checker/. Both forms normalise to the value on the right. Edit here; the script reads this file.",
+  "street": {
+    "street": "st", "st": "st", "avenue": "ave", "ave": "ave", "av": "ave", "road": "rd", "rd": "rd", "boulevard": "blvd", "blvd": "blvd",
+    "drive": "dr", "dr": "dr", "lane": "ln", "ln": "ln", "court": "ct", "ct": "ct", "circle": "cir", "cir": "cir", "place": "pl", "pl": "pl",
+    "parkway": "pkwy", "pkwy": "pkwy", "highway": "hwy", "hwy": "hwy", "terrace": "ter", "ter": "ter", "trail": "trl", "trl": "trl",
+    "way": "way", "square": "sq", "sq": "sq", "plaza": "plz", "plz": "plz", "point": "pt", "pt": "pt", "loop": "loop", "run": "run",
+    "pike": "pike", "turnpike": "tpke", "tpke": "tpke", "expressway": "expy", "expy": "expy", "freeway": "fwy", "fwy": "fwy",
+    "county road": "cr", "cr": "cr", "state road": "sr", "sr": "sr", "us highway": "us hwy", "center": "ctr", "ctr": "ctr", "crossing": "xing", "xing": "xing"
+  },
+  "unit": {"suite": "ste", "ste": "ste", "#": "ste", "unit": "unit", "apartment": "apt", "apt": "apt", "building": "bldg", "bldg": "bldg", "floor": "fl", "fl": "fl", "room": "rm", "rm": "rm"},
+  "direction": {"north": "n", "n": "n", "south": "s", "s": "s", "east": "e", "e": "e", "west": "w", "w": "w", "northeast": "ne", "ne": "ne", "northwest": "nw", "nw": "nw", "southeast": "se", "se": "se", "southwest": "sw", "sw": "sw"},
+  "legal_suffixes": ["llc", "l l c", "inc", "incorporated", "co", "company", "corp", "corporation", "pllc", "pa", "p a", "dds", "dmd", "md", "ltd", "lp", "llp", "pc"],
+  "states": ["AL", "AK", "AZ", "AR", "CA", "CO", "CT", "DE", "DC", "FL", "GA", "HI", "ID", "IL", "IN", "IA", "KS", "KY", "LA", "ME", "MD", "MA", "MI", "MN", "MS", "MO", "MT", "NE", "NV", "NH", "NJ", "NM", "NY", "NC", "ND", "OH", "OK", "OR", "PA", "RI", "SC", "SD", "TN", "TX", "UT", "VT", "VA", "WA", "WV", "WI", "WY", "PR"],
+  "state_names": {"florida": "FL", "georgia": "GA", "alabama": "AL", "texas": "TX", "california": "CA", "new york": "NY", "north carolina": "NC", "south carolina": "SC", "tennessee": "TN", "virginia": "VA", "ohio": "OH", "pennsylvania": "PA", "illinois": "IL", "michigan": "MI", "arizona": "AZ"},
+  "toll_free": ["800", "833", "844", "855", "866", "877", "888"]
+}
