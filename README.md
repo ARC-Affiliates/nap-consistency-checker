@@ -7,6 +7,7 @@ and it tells you which differences are only formatting and which are real
 mismatches.
 
 **Use it:** https://arc-affiliates.github.io/nap-consistency-checker/
+Also on the ARC Affiliates website: https://arcaffiliates.com/tools/nap-checker/
 
 Nothing is uploaded and nothing is looked up. You paste the listings, and the
 comparison runs on your own computer. The results can be downloaded as a CSV
